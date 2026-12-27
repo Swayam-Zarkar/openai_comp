@@ -1,0 +1,82 @@
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    /* Dark-emerald Krikbuzz theme overriding shadcn CSS variables */
+    --background: 165 27% 5%;          /* #0A1210 */
+    --foreground: 149 33% 94%;         /* #EAF4EF */
+
+    --card: 164 24% 9%;                /* #111C19 */
+    --card-foreground: 149 33% 94%;    /* #EAF4EF */
+
+    --popover: 164 24% 9%;             /* #111C19 */
+    --popover-foreground: 149 33% 94%; /* #EAF4EF */
+
+    --primary: 160 84% 39%;            /* #10B981 emerald */
+    --primary-foreground: 155 100% 6%; /* #002113 */
+
+    --secondary: 161 25% 13%;          /* #182823 */
+    --secondary-foreground: 149 33% 94%; /* #EAF4EF */
+
+    --muted: 161 25% 13%;              /* #182823 */
+    --muted-foreground: 157 12% 63%;   /* #94ABA2 high-contrast muted */
+
+    --accent: 161 25% 15%;             /* #1C2E28 */
+    --accent-foreground: 149 33% 94%;  /* #EAF4EF */
+
+    --destructive: 0 72% 51%;          /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 161 26% 16%;             /* #1F352E */
+    --input: 161 26% 19%;              /* #243D35 */
+    --ring: 160 84% 39%;               /* #10B981 emerald */
+
+    --radius: 0.75rem;                 /* 12px */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    color-scheme: dark;
+    @apply font-sans;
+  }
+
+  body {
+    background: linear-gradient(180deg, #0a1210 0%, #0c1a14 100%);
+    background-attachment: fixed;
+    @apply text-foreground antialiased;
+  }
+}
+
+:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-primary;
+}
+
+/* Subtle dark scrollbars for chat & feeds */
+.krik-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.krik-scroll::-webkit-scrollbar-track {
+  background: #0c1a14;
+  border-radius: 9999px;
+}
+.krik-scroll::-webkit-scrollbar-thumb {
+  background: #1f352e;
+  border-radius: 9999px;
+}
+.krik-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3c544b;
+}

@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — IND vs AUS Live Match Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#10b981',
+        'on-primary': '#002113',
+        'primary-container': '#064e3b',
+        'on-primary-container': '#a7f3d0',
+        'surface': '#0a1210',
+        'on-surface': '#eaf4ef',
+        'surface-container': '#111c19',
+        'on-surface-container': '#eaf4ef',
+        'surface-container-high': '#182823',
+        'on-surface-variant': '#94aba2',
+        'outline': '#3c544b',
+        'outline-variant': '#1f352e',
+        'boundary-four': '#f59e0b',
+        'on-boundary-four': '#1f1200',
+        'boundary-four-container': '#382405',
+        'on-boundary-four-container': '#fcd34d',
+        'boundary-six': '#22d3ee',
+        'on-boundary-six': '#022026',
+        'boundary-six-container': '#08333c',
+        'on-boundary-six-container': '#67e8f9',
+        'wicket': '#dc2626',
+        'on-wicket': '#ffffff',
+        'wicket-container': '#3b1014',
+        'on-wicket-container': '#fca5a5',
+        'success': '#10b981',
+        'warning': '#f59e0b',
+        'error': '#ef4444',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-score': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-score-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-gutter-md py-3 sm:px-page-margin">
+        <!-- Left: Logo / Wordmark + Live & Offline Cached Status -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-gutter-md min-w-0">
+          <a href="#top" class="flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">
+              Krikbuzz <span class="text-primary">Live</span>
+            </span>
+          </a>
+
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- COMPONENT: badge-live -->
+            <span id="status-live-badge" data-component-id="badge-live" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">
+              <span class="h-2 w-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">LIVE</span>
+            </span>
+
+            <!-- COMPONENT: badge-status -->
+            <button id="offline-toggle-btn" type="button" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" title="Toggle Offline Cached preview" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-outline hover:text-on-surface">
+              <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">offline_pin</span>
+              <span data-design-text-token="label-sm">Offline Cached</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Minimal Login / User Pill -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="user-pill-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-container px-3 py-1.5 font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">account_circle</span>
+            <span id="user-pill-label" data-design-text-token="label-lg">Sign in</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main id="top" class="mx-auto w-full max-w-7xl flex-1 px-gutter-md py-gutter-lg sm:px-page-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- LEFT COLUMN (~65% width): Scoreboard + Commentary/Scorecard Tabs -->
+        <section class="lg:col-span-8 flex flex-col gap-gutter-lg" aria-label="Match telemetry">
+
+          <!-- Live Scoreboard Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-outline-variant bg-surface-container p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+            <!-- Match Header Row -->
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">2nd T20I</span>
+                <span class="text-on-surface-variant font-body text-body-sm" data-design-text-token="body-sm">• Melbourne Cricket Ground</span>
+              </div>
+              <span class="font-body text-body-sm text-on-primary-container bg-primary-container rounded-full px-2.5 py-0.5" data-design-text-token="body-sm">
+                IND need 46 runs in 26 balls
+              </span>
+            </header>
+
+            <!-- Teams & Big Score Row -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-7 w-10 items-center justify-center rounded-sm bg-primary-container font-headline text-title-sm text-on-primary-container" data-design-text-token="title-sm">IND</span>
+                  <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">India</h1>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">vs</span>
+                  <span class="font-headline text-title-sm text-on-surface-variant" data-design-text-token="title-sm">AUS 187/6 (20.0)</span>
+                </div>
+
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-display text-display-score-mobile lg:text-display-score text-on-surface tabular-nums" data-design-text-token="display-score">142/3</span>
+                  <span class="font-mono text-headline-md text-on-surface-variant tabular-nums" data-design-text-token="headline-md">(15.4 ov)</span>
+                </div>
+              </div>
+
+              <!-- CRR / RRR Pills -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-high px-3 py-1">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">CRR</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">9.06</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-high px-3 py-1">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">RRR</span>
+                  <span class="font-mono text-mono-sm text-boundary-four tabular-nums" data-design-text-token="mono-sm">10.62</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Batters & Bowler Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm rounded border border-outline-variant bg-surface p-gutter-sm">
+              <div class="flex items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">V. Kohli *</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">64 (42)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-1 sm:border-l sm:border-outline-variant sm:pl-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">H. Pandya</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19 (11)</span>
+              </div>
+            </div>
+
+            <!-- Recent Over Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">RECENT OVER</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">1</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-boundary-four font-mono text-mono-sm text-on-boundary-four tabular-nums" data-design-text-token="mono-sm">4</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">•</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-boundary-six font-mono text-mono-sm text-on-boundary-six tabular-nums" data-design-text-token="mono-sm">6</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-wicket font-mono text-mono-sm text-on-wicket tabular-nums" data-design-text-token="mono-sm">W</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">2</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">M. Starc 3.4-0-34-1</span>
+            </div>
+          </article>
+
+          <!-- Tabs: Commentary | Scorecard -->
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div role="tablist" aria-label="Match details" class="inline-flex rounded border border-outline-variant bg-surface-container p-1 gap-1">
+                <button role="tab" id="tab-commentary" aria-selected="true" aria-controls="panel-commentary" tabindex="0" class="rounded-sm bg-primary px-4 py-1.5 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Commentary</span>
+                </button>
+                <button role="tab" id="tab-scorecard" aria-selected="false" aria-controls="panel-scorecard" tabindex="-1" class="rounded-sm px-4 py-1.5 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+                  <span data-design-text-token="label-lg">Scorecard</span>
+                </button>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-refreshing</span>
+            </div>
+
+            <!-- Commentary Panel -->
+            <div role="tabpanel" id="panel-commentary" aria-labelledby="tab-commentary" tabindex="0" class="rounded-md border border-outline-variant bg-surface-container divide-y divide-outline-variant">
+              <!-- Ball 15.4 -->
+              <div class="flex items-start gap-gutter-md p-gutter-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-9" data-design-text-token="mono-sm">15.4</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-boundary-four font-mono text-mono-sm text-on-boundary-four tabular-nums" data-design-text-token="mono-sm">4</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  <span class="font-semibold text-on-surface">Starc to Kohli, FOUR!</span> Crisp length delivery outside off, Kohli leans into it and threads the gap between backward point and cover.
+                </p>
+              </div>
+
+              <!-- Ball 15.3 -->
+              <div class="flex items-start gap-gutter-md p-gutter-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-9" data-design-text-token="mono-sm">15.3</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">1</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  <span class="font-semibold text-on-surface">Starc to Pandya, 1 run.</span> Dug in short around the ribcage, Pandya tucks it off his hip to deep square leg.
+                </p>
+              </div>
+
+              <!-- Ball 15.2 -->
+              <div class="flex items-start gap-gutter-md p-gutter-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-9" data-design-text-token="mono-sm">15.2</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-boundary-six font-mono text-mono-sm text-on-boundary-six tabular-nums" data-design-text-token="mono-sm">6</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  <span class="font-semibold text-on-surface">Starc to Pandya, SIX!</span> Full and straight in the slot, Pandya clears his front leg and launches it 88 meters over long-on!
+                </p>
+              </div>
+
+              <!-- Ball 15.1 -->
+              <div class="flex items-start gap-gutter-md p-gutter-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-9" data-design-text-token="mono-sm">15.1</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  <span class="font-semibold text-on-surface">Starc to Pandya, no run.</span> Sharp yorker right on the base of off stump, jammed back down the pitch.
+                </p>
+              </div>
+
+              <!-- End of Over 15 Summary -->
+              <div class="bg-surface px-gutter-md py-2.5 flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">END OF OVER 15 • 11 RUNS</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">IND 131/3</span>
+              </div>
+
+              <!-- Ball 14.6 -->
+              <div class="flex items-start gap-gutter-md p-gutter-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-9" data-design-text-token="mono-sm">14.6</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-wicket font-mono text-mono-sm text-on-wicket tabular-nums" data-design-text-token="mono-sm">W</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  <span class="font-semibold text-on-wicket-container">Zampa to Suryakumar, OUT!</span> Tossed up wide of off, Suryakumar drags the sweep straight to deep mid-wicket. c Maxwell b Zampa 28 (17).
+                </p>
+              </div>
+
+              <!-- Ball 14.5 -->
+              <div class="flex items-start gap-gutter-md p-gutter-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-9" data-design-text-token="mono-sm">14.5</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">2</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  <span class="font-semibold text-on-surface">Zampa to Kohli, 2 runs.</span> Worked into the vacant pocket at deep mid-wicket; Kohli sprints back for the second.
+                </p>
+              </div>
+            </div>
+
+            <!-- Scorecard Panel (Hidden by default) -->
+            <div role="tabpanel" id="panel-scorecard" aria-labelledby="tab-scorecard" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+              <!-- Batting Table -->
+              <!-- COMPONENT: table-compact -->
+              <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="overflow-x-auto rounded-md border border-outline-variant bg-surface-container">
+                <div class="border-b border-outline-variant px-gutter-md py-2.5 flex items-center justify-between">
+                  <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">India Batting</h2>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">142/3 (15.4 ov)</span>
+                </div>
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-high">
+                      <th scope="col" class="px-3 py-2 font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Batter</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">R</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">B</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">4s</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">6s</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">SR</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5">
+                        <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">R. Sharma (c)</div>
+                        <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">c Inglis b Hazlewood</div>
+                      </td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">21</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">150.00</td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5">
+                        <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Y. Jaiswal</div>
+                        <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">b Starc</div>
+                      </td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">8</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">7</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">114.28</td>
+                    </tr>
+                    <tr class="bg-surface hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5">
+                        <div class="font-body text-body-md text-primary" data-design-text-token="body-md">V. Kohli *</div>
+                        <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">not out</div>
+                      </td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">64</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">42</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-boundary-four tabular-nums" data-design-text-token="mono-sm">6</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-boundary-six tabular-nums" data-design-text-token="mono-sm">2</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">152.38</td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5">
+                        <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">S. Yadav</div>
+                        <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">c Maxwell b Zampa</div>
+                      </td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">28</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">164.71</td>
+                    </tr>
+                    <tr class="bg-surface hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5">
+                        <div class="font-body text-body-md text-primary" data-design-text-token="body-md">H. Pandya *</div>
+                        <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">not out</div>
+                      </td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">19</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-boundary-four tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-boundary-six tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">172.73</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Bowling Table -->
+              <div data-component-id="table-compact-bowling" data-component-type="table" data-component-variant="compact" class="overflow-x-auto rounded-md border border-outline-variant bg-surface-container">
+                <div class="border-b border-outline-variant px-gutter-md py-2.5">
+                  <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Australia Bowling</h2>
+                </div>
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-high">
+                      <th scope="col" class="px-3 py-2 font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Bowler</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">O</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">M</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">R</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">W</span></th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Econ</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">M. Starc *</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">3.4</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">34</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">9.27</td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">J. Hazlewood</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">4.0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">29</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">7.25</td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">A. Zampa</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">4.0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">36</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">1</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">9.00</td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                      <td class="px-3 py-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">P. Cummins</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">4.0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">41</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</td>
+                      <td class="px-3 py-2.5 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.25</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- RIGHT COLUMN (~35% width): Ask the Match + Over Prediction + Live Fan Chat -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg" aria-label="Interactive match widgets">
+
+          <!-- 1. Ask the Match (AI Q&A) Card -->
+          <article data-component-id="card-ask-match" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">auto_awesome</span>
+                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Ask the Match</h2>
+              </div>
+              <span class="font-label text-label-sm text-on-primary-container bg-primary-container rounded-full px-2 py-0.5" data-design-text-token="label-sm">AI Live</span>
+            </header>
+
+            <form id="ask-match-form" class="flex items-center gap-2">
+              <input id="ask-match-input" type="text" placeholder="Who hit the last boundary?" aria-label="Ask a question about the live match" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center rounded bg-primary px-3.5 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Ask</span>
+              </button>
+            </form>
+
+            <!-- Quick Suggestion Chips -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-quick-ask="Who hit the last boundary?" class="rounded-full border border-outline-variant bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="body-sm">Who hit the last boundary?</span>
+              </button>
+              <button type="button" data-quick-ask="What&#39;s the current run rate?" class="rounded-full border border-outline-variant bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="body-sm">What&#39;s the current run rate?</span>
+              </button>
+            </div>
+
+            <!-- Answer Bubble -->
+            <div id="ask-answer-bubble" class="rounded border border-outline-variant bg-surface-container-high p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">MATCH INSIGHT</span>
+              <p id="ask-answer-text" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                V. Kohli hit the last boundary on 15.4 — a crisp 4 through cover off M. Starc, moving him to 64* (42).
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. Over Prediction Card -->
+          <article data-component-id="card-over-prediction" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-sm text-boundary-four" aria-hidden="true">bolt</span>
+                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Over 17 Prediction</h2>
+              </div>
+              <span id="prediction-status" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">OPEN</span>
+            </header>
+
+            <div class="grid grid-cols-4 gap-2" role="group" aria-label="Select run bucket for upcoming over">
+              <button type="button" data-bucket="0-5" class="bucket-btn rounded border border-outline-variant bg-surface px-2 py-2 font-mono text-mono-sm text-on-surface-variant tabular-nums transition-colors duration-state-change hover:border-primary hover:text-on-surface">
+                <span data-design-text-token="mono-sm">0-5</span>
+              </button>
+              <button type="button" data-bucket="6-10" class="bucket-btn rounded border border-primary bg-primary-container px-2 py-2 font-mono text-mono-sm text-on-primary-container tabular-nums transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">6-10</span>
+              </button>
+              <button type="button" data-bucket="11-15" class="bucket-btn rounded border border-outline-variant bg-surface px-2 py-2 font-mono text-mono-sm text-on-surface-variant tabular-nums transition-colors duration-state-change hover:border-primary hover:text-on-surface">
+                <span data-design-text-token="mono-sm">11-15</span>
+              </button>
+              <button type="button" data-bucket="16+" class="bucket-btn rounded border border-outline-variant bg-surface px-2 py-2 font-mono text-mono-sm text-on-surface-variant tabular-nums transition-colors duration-state-change hover:border-primary hover:text-on-surface">
+                <span data-design-text-token="mono-sm">16+</span>
+              </button>
+            </div>
+
+            <button id="lock-prediction-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded bg-primary px-4 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="lock-prediction-label" data-design-text-token="label-lg">Lock Prediction (6-10)</span>
+            </button>
+
+            <!-- Top-3 Leaderboard Preview -->
+            <div class="border-t border-outline-variant pt-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TOP PREDICTORS</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pts</span>
+              </div>
+              <ul class="flex flex-col gap-1.5">
+                <li class="flex items-center justify-between rounded-sm bg-surface px-2.5 py-1.5">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"><span class="font-mono text-boundary-four mr-1.5">#1</span>@rohit_analytics</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">1,420</span>
+                </li>
+                <li class="flex items-center justify-between rounded-sm bg-surface px-2.5 py-1.5">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"><span class="font-mono text-on-surface-variant mr-1.5">#2</span>@yorker_king</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1,385</span>
+                </li>
+                <li class="flex items-center justify-between rounded-sm bg-surface px-2.5 py-1.5">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"><span class="font-mono text-on-surface-variant mr-1.5">#3</span>@mcg_watcher</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1,290</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 3. Live Fan Chat Card -->
+          <article data-component-id="card-fan-chat" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2 border-b border-outline-variant pb-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">forum</span>
+                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Live Fan Chat</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2.4k online</span>
+            </header>
+
+            <div id="fan-chat-list" class="flex flex-col gap-2.5 max-h-56 overflow-y-auto pr-1">
+              <div class="rounded bg-surface p-2.5 flex flex-col gap-0.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">@virat_fan18</span>
+                  <span class="font-mono text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">15.4</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">What a cover drive! Classic Kohli pacing this chase.</p>
+              </div>
+
+              <div class="rounded bg-surface p-2.5 flex flex-col gap-0.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-boundary-six" data-design-text-token="label-sm">@melbourne_blue</span>
+                  <span class="font-mono text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">15.2</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Hardik launched that 88m! Need 12 an over from here.</p>
+              </div>
+
+              <div class="rounded bg-surface p-2.5 flex flex-col gap-0.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-boundary-four" data-design-text-token="label-sm">@aussie_pace</span>
+                  <span class="font-mono text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">14.6</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Huge wicket by Zampa right before the death overs.</p>
+              </div>
+            </div>
+
+            <form id="fan-chat-form" class="flex items-center gap-2 pt-1 border-t border-outline-variant">
+              <input id="fan-chat-input" type="text" placeholder="Say something to fans..." aria-label="Send a fan chat message" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send message" class="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+              </button>
+            </form>
+          </article>
+
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Tabs: Commentary | Scorecard
+      var tabButtons = [
+        document.getElementById('tab-commentary'),
+        document.getElementById('tab-scorecard')
+      ];
+      var tabPanels = [
+        document.getElementById('panel-commentary'),
+        document.getElementById('panel-scorecard')
+      ];
+
+      function activateTab(index) {
+        tabButtons.forEach(function (btn, i) {
+          var selected = i === index;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.setAttribute('tabindex', selected ? '0' : '-1');
+          if (selected) {
+            btn.className = 'rounded-sm bg-primary px-4 py-1.5 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change';
+          } else {
+            btn.className = 'rounded-sm px-4 py-1.5 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          }
+          if (selected) {
+            tabPanels[i].removeAttribute('hidden');
+          } else {
+            tabPanels[i].setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { activateTab(idx); });
+      });
+
+      // 2. Offline Cached / LIVE Toggle & Login Pill
+      var offlineBtn = document.getElementById('offline-toggle-btn');
+      var liveBadge = document.getElementById('status-live-badge');
+      var isOfflinePreview = false;
+
+      offlineBtn.addEventListener('click', function () {
+        isOfflinePreview = !isOfflinePreview;
+        if (isOfflinePreview) {
+          liveBadge.classList.add('opacity-50');
+          offlineBtn.classList.add('border-boundary-four', 'text-on-boundary-four-container', 'bg-boundary-four-container');
+        } else {
+          liveBadge.classList.remove('opacity-50');
+          offlineBtn.classList.remove('border-boundary-four', 'text-on-boundary-four-container', 'bg-boundary-four-container');
+        }
+      });
+
+      var userPillBtn = document.getElementById('user-pill-btn');
+      var userPillLabel = document.getElementById('user-pill-label');
+      var signedIn = false;
+      userPillBtn.addEventListener('click', function () {
+        signedIn = !signedIn;
+        userPillLabel.textContent = signedIn ? '@arjun_cric' : 'Sign in';
+      });
+
+      // 3. Ask the Match (AI Q&A)
+      var askForm = document.getElementById('ask-match-form');
+      var askInput = document.getElementById('ask-match-input');
+      var askAnswerText = document.getElementById('ask-answer-text');
+
+      function answerQuestion(query) {
+        var q = query.toLowerCase();
+        if (q.indexOf('run rate') !== -1 || q.indexOf('crr') !== -1 || q.indexOf('rrr') !== -1) {
+          askAnswerText.textContent = 'India’s Current Run Rate (CRR) is 9.06 after 15.4 overs. With 46 needed from 26 balls, the Required Run Rate (RRR) is 10.62.';
+        } else if (q.indexOf('wicket') !== -1 || q.indexOf('out') !== -1) {
+          askAnswerText.textContent = 'The last wicket fell at 14.6: S. Yadav c Maxwell b Zampa for 28 (17). India are 142/3.';
+        } else if (q.indexOf('six') !== -1 || q.indexOf('6') !== -1) {
+          askAnswerText.textContent = 'H. Pandya hit the last six on 15.2 — an 88m lofted drive over long-on off M. Starc.';
+        } else {
+          askAnswerText.textContent = 'V. Kohli hit the last boundary on 15.4 — a crisp 4 through cover off M. Starc, moving him to 64* (42).';
+        }
+      }
+
+      askForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = askInput.value.trim();
+        if (!val) return;
+        answerQuestion(val);
+        askInput.value = '';
+      });
+
+      document.querySelectorAll('[data-quick-ask]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var q = chip.getAttribute('data-quick-ask');
+          askInput.value = q;
+          answerQuestion(q);
+        });
+      });
+
+      // 4. Over Prediction
+      var selectedBucket = '6-10';
+      var locked = false;
+      var bucketBtns = document.querySelectorAll('.bucket-btn');
+      var lockBtn = document.getElementById('lock-prediction-btn');
+      var lockLabel = document.getElementById('lock-prediction-label');
+      var predStatus = document.getElementById('prediction-status');
+
+      bucketBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (locked) return;
+          selectedBucket = btn.getAttribute('data-bucket');
+          bucketBtns.forEach(function (b) {
+            if (b.getAttribute('data-bucket') === selectedBucket) {
+              b.className = 'bucket-btn rounded border border-primary bg-primary-container px-2 py-2 font-mono text-mono-sm text-on-primary-container tabular-nums transition-colors duration-state-change';
+            } else {
+              b.className = 'bucket-btn rounded border border-outline-variant bg-surface px-2 py-2 font-mono text-mono-sm text-on-surface-variant tabular-nums transition-colors duration-state-change hover:border-primary hover:text-on-surface';
+            }
+          });
+          lockLabel.textContent = 'Lock Prediction (' + selectedBucket + ')';
+        });
+      });
+
+      lockBtn.addEventListener('click', function () {
+        locked = !locked;
+        if (locked) {
+          predStatus.textContent = 'LOCKED';
+          lockLabel.textContent = 'Prediction Locked (' + selectedBucket + ')';
+          lockBtn.className = 'w-full inline-flex items-center justify-center gap-2 rounded border border-primary bg-primary-container px-4 py-2 font-label text-label-lg text-on-primary-container transition-colors duration-state-change ease-state-change';
+        } else {
+          predStatus.textContent = 'OPEN';
+          lockLabel.textContent = 'Lock Prediction (' + selectedBucket + ')';
+          lockBtn.className = 'w-full inline-flex items-center justify-center gap-2 rounded bg-primary px-4 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        }
+      });
+
+      // 5. Live Fan Chat
+      var chatForm = document.getElementById('fan-chat-form');
+      var chatInput = document.getElementById('fan-chat-input');
+      var chatList = document.getElementById('fan-chat-list');
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = chatInput.value.trim();
+        if (!msg) return;
+        var item = document.createElement('div');
+        item.className = 'rounded bg-surface p-2.5 flex flex-col gap-0.5';
+        var header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+        var user = document.createElement('span');
+        user.className = 'font-label text-label-sm text-primary';
+        user.textContent = signedIn ? '@arjun_cric' : '@guest_fan';
+        var time = document.createElement('span');
+        time.className = 'font-mono text-body-sm text-on-surface-variant tabular-nums';
+        time.textContent = '15.4';
+        header.appendChild(user);
+        header.appendChild(time);
+        var body = document.createElement('p');
+        body.className = 'font-body text-body-sm text-on-surface';
+        body.textContent = msg;
+        item.appendChild(header);
+        item.appendChild(body);
+        chatList.appendChild(item);
+        chatList.scrollTop = chatList.scrollHeight;
+        chatInput.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>
