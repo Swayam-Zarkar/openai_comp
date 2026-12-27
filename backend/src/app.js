@@ -1,5 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import {
   DB_UNAVAILABLE_MESSAGE,
   formatErrorSummary,
@@ -7,6 +10,11 @@ import {
 } from './lib/db.js';
 import authRoutes from './routes/auth.js';
 import matchRoutes from './routes/matches.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// backend/src/app.js -> ../../frontend/dist
+const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+const frontendIndex = path.join(frontendDist, 'index.html');
 
 const app = express();
 app.use(cors({ origin: true, credentials: true }));
@@ -18,6 +26,27 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/matches', matchRoutes);
+
+// Return JSON 404 for unknown API routes instead of falling through to the SPA
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API route not found' });
+});
+
+// Serve built React frontend in production (placed after all /api routes, before server.listen)
+if (fs.existsSync(frontendIndex)) {
+  app.use(express.static(frontendDist));
+  app.get('*', (req, res, next) => {
+    if (
+      req.path === '/api' ||
+      req.path.startsWith('/api/') ||
+      req.path === '/ws' ||
+      req.path.startsWith('/ws/')
+    ) {
+      return next();
+    }
+    return res.sendFile(frontendIndex);
+  });
+}
 
 // Global error handler — structured JSON { error } for DB, validation, conflict, and unexpected errors
 app.use((err, _req, res, _next) => {
