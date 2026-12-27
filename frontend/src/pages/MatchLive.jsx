@@ -913,10 +913,10 @@ export default function MatchLive() {
             </div>
           </div>
 
-          {usingCache || isOffline ? (
+          {usingCache || isOffline || !connected ? (
             <Badge variant="amber" role="status" className="mt-3 px-3 py-1 text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-              Offline — showing cached score
+              Offline — showing last saved score
               {cachedAt
                 ? ` (${new Date(cachedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`
                 : ''}
